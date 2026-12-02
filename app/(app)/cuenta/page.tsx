@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { PageHeader } from '@/components/Tiles';
 import { createClient, supabaseConfigured } from '@/lib/supabase/server';
 
@@ -29,9 +30,12 @@ export default async function Cuenta() {
           </div>
         </div>
         {since && <p className="mt-4 text-sm text-white/50">Miembro desde {since}</p>}
-        <form action="/auth/signout" method="post" className="mt-6">
-          <button className="btn-ghost">Cerrar sesión</button>
-        </form>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/instalar" className="btn-light">Instalar la app</Link>
+          <form action="/auth/signout" method="post">
+            <button className="btn-ghost">Cerrar sesión</button>
+          </form>
+        </div>
       </div>
     </>
   );

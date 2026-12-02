@@ -1,4 +1,5 @@
 import { TopNav, BottomNav } from '@/components/Nav';
+import { InstallBanner } from '@/components/Pwa';
 import { createClient, supabaseConfigured } from '@/lib/supabase/server';
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -20,6 +21,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <TopNav initial={initial} />
       <main className="mx-auto max-w-6xl px-4 pb-28 md:px-6 md:pb-16">{children}</main>
       <BottomNav />
+      <InstallBanner />
     </>
   );
 }

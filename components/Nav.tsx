@@ -17,7 +17,7 @@ const isActive = (path: string, href: string) => (href === '/' ? path === '/' : 
 export function TopNav({ initial }: { initial: string }) {
   const path = usePathname();
   return (
-    <header className="sticky top-0 z-30 border-b border-cosmos-line/60 bg-cosmos-900/90 backdrop-blur">
+    <header className="sticky top-0 z-30 pt-[env(safe-area-inset-top)] border-b border-cosmos-line/60 bg-cosmos-900/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-4 md:px-6">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="h-5 w-5 rounded-full bg-lila" />
@@ -56,7 +56,7 @@ export function TopNav({ initial }: { initial: string }) {
 export function BottomNav() {
   const path = usePathname();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t border-cosmos-line/60 bg-cosmos-900/95 py-2.5 backdrop-blur md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-30 flex justify-around border-t border-cosmos-line/60 bg-cosmos-900/95 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
       {items.map((i) => (
         <Link
           key={i.href}
